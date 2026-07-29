@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<title>SPACE DEFENDER</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+
+    overflow:hidden;
+    background:black;
+    font-family:Arial, sans-serif;
+
+}
+
+
+
+canvas{
+
+    display:none;
+
+}
+
+
+
+
+/* =====================
+   MENU FUTURISTE
+===================== */
+
+
+#menu{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    background:
+
+    radial-gradient(circle,#162447,#020617);
+
+
+    color:white;
+
+}
+
+
+
+h1{
+
+    font-size:80px;
+
+    color:#00eaff;
+
+    text-shadow:
+
+    0 0 10px cyan,
+    0 0 30px cyan,
+    0 0 60px blue;
+
+}
+
+
+
+button{
+
+    width:300px;
+
+    margin:12px;
+
+    padding:18px;
+
+
+    font-size:25px;
+
+    color:white;
+
+    background:#071b3d;
+
+
+    border:2px solid #00eaff;
+
+    border-radius:15px;
+
+
+    cursor:pointer;
+
+
+    box-shadow:
+
+    0 0 15px cyan;
+
+
+    transition:0.3s;
+
+}
+
+
+
+button:hover{
+
+    background:#00eaff;
+
+    color:black;
+
+    transform:scale(1.05);
+
+}
+
+
+
+
+
+/* =====================
+   PARAMETRES
+===================== */
+
+
+#parametres{
+
+    display:none;
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+
+    background:
+
+    radial-gradient(circle,#102040,#000);
+
+
+    color:white;
+
+
+    text-align:center;
+
+
+    padding-top:100px;
+
+
+    font-size:25px;
+
+}
+
+
+
+
+/* =====================
+   INTERFACE JEU
+===================== */
+
+
+#info{
+
+    display:none;
+
+
+    position:absolute;
+
+    top:15px;
+
+    left:15px;
+
+
+    color:white;
+
+    font-size:22px;
+
+
+    text-shadow:
+
+    0 0 10px cyan;
+
+}
+
+
+
+
+
+/* =====================
+   PAUSE
+===================== */
+
+
+#pause{
+
+    display:none;
+
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+
+    background:
+
+    rgba(0,0,0,0.75);
+
+
+    color:white;
+
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+
+}
+
+
+
+
+
+/* =====================
+   GAME OVER
+===================== */
+
+
+#gameOver{
+
+
+    display:none;
+
+
+    position:absolute;
+
+
+    width:100%;
+    height:100%;
+
+
+    background:
+
+    rgba(0,0,0,0.8);
+
+
+    color:white;
+
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+
+}
+
+
+
+#gameOver h2{
+
+
+    font-size:70px;
+
+
+    color:red;
+
+
+    text-shadow:
+
+    0 0 20px red;
+
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<div id="menu">
+
+
+<h1>
+SPACE DEFENDER
+</h1>
+
+
+<button onclick="demarrer(1)">
+🚀 NIVEAU 1
+</button>
+
+
+<button onclick="demarrer(2)">
+🚀 NIVEAU 2
+</button>
+
+
+<button onclick="ouvrirParametres()">
+⚙️ PARAMÈTRES
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+<div id="parametres">
+
+
+<h1>
+PARAMÈTRES
+</h1>
+
+
+<br>
+
+
+🎯 Viser :
+Souris
+
+
+<br><br>
+
+
+🔫 Tir :
+Clic gauche
+
+
+<br><br>
+
+
+⏸ Pause :
+Touche A
+
+
+<br><br>
+
+
+👤 Joueur :
+Tourelle fixe
+
+
+<br><br>
+
+
+
+<button onclick="fermerParametres()">
+
+Retour
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div id="info">
+
+
+Score :
+<span id="score">0</span>
+
+
+&nbsp; | &nbsp;
+
+
+Vie :
+<span id="vie">100</span>
+
+
+&nbsp; | &nbsp;
+
+
+Balles :
+<span id="ammo">20</span>
+
+
+&nbsp; | &nbsp;
+
+
+Niveau :
+<span id="niveau">1</span>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div id="pause">
+
+
+<h1>
+PAUSE
+</h1>
+
+
+<button onclick="reprendre()">
+
+Reprendre
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div id="gameOver">
+
+
+<h2>
+GAME OVER
+</h2>
+
+
+<p id="scoreFinal">
+</p>
+
+
+<button onclick="redemarrer()">
+
+🔄 REDÉMARRER
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<canvas id="game"></canvas>
+
+
+
+
+
+<script>
+
+
+const canvas=document.getElementById("game");
+
+const ctx=canvas.getContext("2d");
+
+
+
+canvas.width=window.innerWidth;
+
+canvas.height=window.innerHeight;
+
+
+
+
+window.addEventListener("resize",()=>{
+
+
+canvas.width=window.innerWidth;
+
+canvas.height=window.innerHeight;
+
+
+});
+
+
+
+
+// =====================
+// VARIABLES DE BASE
+// =====================
+
+
+let niveau=1;
+
+
+let fond="#020617";
+
+
+let couleurEnnemi="#ff0055";
+
+
+let couleurCaisse="#ffcc00";
+
+
+let vitesseEnnemi=1;
+
+
+
+
+let score=0;
+
+let vie=100;
+
+let ammo=20;
+
+
+let pause=false;
+
+let gameOver=false;
+
+
+// =============================
+// JOUEUR FUTURISTE
+// =============================
+
+let player={
+
+    x:canvas.width/2,
+    y:canvas.height/2,
+
+    size:25
+
+};
+
+
+
+// =============================
+// SOURIS
+// =============================
+
+let mouse={
+
+    x:player.x,
+    y:player.y
+
+};
+
+
+
+canvas.addEventListener("mousemove",e=>{
+
+    mouse.x=e.clientX;
+    mouse.y=e.clientY;
+
+});
+
+
+
+
+// =============================
+// OBJETS DU JEU
+// =============================
+
+
+let bullets=[];
+
+let enemies=[];
+
+let boxes=[];
+
+
+
+// =============================
+// TIR LASER
+// =============================
+
+
+canvas.addEventListener("click",()=>{
+
+
+    if(
+        pause ||
+        gameOver ||
+        ammo<=0
+    )
+    return;
+
+
+
+    let angle=Math.atan2(
+
+        mouse.y-player.y,
+
+        mouse.x-player.x
+
+    );
+
+
+
+    bullets.push({
+
+        x:player.x,
+        y:player.y,
+
+
+        dx:Math.cos(angle)*15,
+
+        dy:Math.sin(angle)*15
+
+
+    });
+
+
+
+    ammo--;
+
+    majInterface();
+
+
+
+});
+
+
+
+
+
+
+// =============================
+// MENU NIVEAUX
+// =============================
+
+
+function demarrer(n){
+
+
+    niveau=n;
+
+
+    document.getElementById("menu").style.display="none";
+
+    document.getElementById("info").style.display="block";
+
+
+    canvas.style.display="block";
+
+
+
+    if(n==1){
+
+
+        // planète bleue
+
+        fond="#020b2d";
+
+
+        couleurEnnemi="#00ff66";
+
+
+        couleurCaisse="#ff0033";
+
+
+        vitesseEnnemi=1;
+
+
+    }
+
+
+
+    if(n==2){
+
+
+        // espace dangereux
+
+        fond="#021b10";
+
+
+        couleurEnnemi="#008cff";
+
+
+        couleurCaisse="#ff0033";
+
+
+        vitesseEnnemi=2.5;
+
+
+    }
+
+
+
+    document.getElementById("niveau").innerHTML=n;
+
+
+
+}
+
+
+
+
+
+
+
+
+// =============================
+// PARAMETRES
+// =============================
+
+
+function ouvrirParametres(){
+
+
+    document.getElementById("menu").style.display="none";
+
+
+    document.getElementById("parametres").style.display="block";
+
+
+}
+
+
+
+
+function fermerParametres(){
+
+
+    document.getElementById("parametres").style.display="none";
+
+
+    document.getElementById("menu").style.display="flex";
+
+
+}
+
+
+
+
+
+
+
+// =============================
+// PAUSE
+// =============================
+
+
+document.addEventListener("keydown",e=>{
+
+
+    if(
+        e.key=="a" ||
+        e.key=="A"
+    ){
+
+
+        if(gameOver)
+        return;
+
+
+
+        pause=!pause;
+
+
+
+        document.getElementById("pause").style.display=
+
+
+        pause ? "flex":"none";
+
+
+
+    }
+
+
+
+});
+
+
+
+
+function reprendre(){
+
+
+    pause=false;
+
+
+    document.getElementById("pause").style.display="none";
+
+
+}
+
+
+
+
+
+
+// =============================
+// REDEMARRAGE
+// =============================
+
+
+function redemarrer(){
+
+
+    location.reload();
+
+
+}
+
+
+
+
+
+
+
+// =============================
+// INTERFACE
+// =============================
+
+
+function majInterface(){
+
+
+    document.getElementById("score").innerHTML=score;
+
+
+    document.getElementById("vie").innerHTML=vie;
+
+
+    document.getElementById("ammo").innerHTML=ammo;
+
+
+
+}
+
+
+
+
+
+
+
+
+// =============================
+// CREATION DES DRONES
+// =============================
+
+
+setInterval(()=>{
+
+
+    if(
+        pause ||
+        gameOver
+    )
+    return;
+
+
+
+    let cote=Math.floor(Math.random()*4);
+
+
+
+    let x;
+
+    let y;
+
+
+
+    if(cote==0){
+
+        x=Math.random()*canvas.width;
+
+        y=-50;
+
+    }
+
+
+    if(cote==1){
+
+        x=canvas.width+50;
+
+        y=Math.random()*canvas.height;
+
+    }
+
+
+    if(cote==2){
+
+        x=Math.random()*canvas.width;
+
+        y=canvas.height+50;
+
+    }
+
+
+    if(cote==3){
+
+        x=-50;
+
+        y=Math.random()*canvas.height;
+
+    }
+
+
+
+
+    enemies.push({
+
+
+        x:x,
+
+        y:y,
+
+
+        size:28,
+
+
+        speed:vitesseEnnemi
+
+
+    });
+
+
+
+},900);
+
+
+
+
+
+
+
+// =============================
+// CREATION CAPSULES D'ENERGIE
+// =============================
+
+
+setInterval(()=>{
+
+
+    if(
+        pause ||
+        gameOver
+    )
+    return;
+
+
+
+    boxes.push({
+
+
+        x:100+Math.random()*(canvas.width-200),
+
+        y:100+Math.random()*(canvas.height-200),
+
+
+        size:22,
+
+
+        reward:5
+
+
+
+    });
+
+
+
+},12000);// =============================
+// MISE A JOUR DU JEU
+// =============================
+
+function update(){
+
+
+    if(
+        pause ||
+        gameOver
+    )
+    return;
+
+
+
+    // =====================
+    // LASERS
+    // =====================
+
+
+    bullets.forEach((b,i)=>{
+
+
+        b.x+=b.dx;
+
+        b.y+=b.dy;
+
+
+
+        if(
+
+            b.x<0 ||
+            b.x>canvas.width ||
+            b.y<0 ||
+            b.y>canvas.height
+
+        ){
+
+
+            bullets.splice(i,1);
+
+
+        }
+
+
+    });
+
+
+
+
+
+
+    // =====================
+    // DRONES ENNEMIS
+    // =====================
+
+
+    enemies.forEach((enemy,ei)=>{
+
+
+        let angle=Math.atan2(
+
+            player.y-enemy.y,
+
+            player.x-enemy.x
+
+        );
+
+
+
+        enemy.x+=Math.cos(angle)*enemy.speed;
+
+        enemy.y+=Math.sin(angle)*enemy.speed;
+
+
+
+
+
+        // Collision avec la tourelle
+
+
+        if(
+
+            Math.hypot(
+
+                player.x-enemy.x,
+
+                player.y-enemy.y
+
+            )
+
+            <
+
+            player.size+enemy.size
+
+        ){
+
+
+
+            vie-=15;
+
+
+
+            enemies.splice(ei,1);
+
+
+
+            majInterface();
+
+
+
+
+            if(vie<=0){
+
+
+                vie=0;
+
+
+                gameOver=true;
+
+
+
+                document.getElementById("gameOver").style.display="flex";
+
+
+                document.getElementById("scoreFinal").innerHTML=
+
+                "Score final : "+score;
+
+
+            }
+
+
+
+        }
+
+
+
+
+
+        // Collision laser
+
+
+        bullets.forEach((bullet,bi)=>{
+
+
+
+            if(
+
+                Math.hypot(
+
+                    bullet.x-enemy.x,
+
+                    bullet.y-enemy.y
+
+                )
+
+                <
+
+                enemy.size
+
+            ){
+
+
+
+                enemies.splice(ei,1);
+
+
+                bullets.splice(bi,1);
+
+
+
+                score++;
+
+
+
+                // +2 balles par ennemi détruit
+
+                ammo+=2;
+
+
+
+                majInterface();
+
+
+
+            }
+
+
+
+        });
+
+
+
+    });
+
+
+
+
+
+
+
+    // =====================
+    // CAPSULES D'ENERGIE
+    // =====================
+
+
+    boxes.forEach((box,xi)=>{
+
+
+
+        bullets.forEach((bullet,bi)=>{
+
+
+
+            if(
+
+                Math.hypot(
+
+                    bullet.x-box.x,
+
+                    bullet.y-box.y
+
+                )
+
+                <
+
+                box.size
+
+            ){
+
+
+
+                boxes.splice(xi,1);
+
+
+                bullets.splice(bi,1);
+
+
+
+                // +5 munitions
+
+                ammo+=5;
+
+
+
+                majInterface();
+
+
+
+            }
+
+
+
+        });
+
+
+
+    });
+
+
+
+
+
+}// =============================
+// DESSIN DU JEU FUTURISTE
+// =============================
+
+
+let stars=[];
+
+
+// création des étoiles
+
+for(let i=0;i<200;i++){
+
+    stars.push({
+
+        x:Math.random()*canvas.width,
+
+        y:Math.random()*canvas.height,
+
+        size:Math.random()*2+1,
+
+        speed:Math.random()*0.5+0.2
+
+    });
+
+}
+
+
+
+
+function draw(){
+
+
+    // =====================
+    // FOND ESPACE
+    // =====================
+
+
+    ctx.fillStyle=fond;
+
+    ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+
+    // étoiles animées
+
+
+    ctx.fillStyle="white";
+
+
+    stars.forEach(s=>{
+
+
+        ctx.beginPath();
+
+
+        ctx.arc(
+            s.x,
+            s.y,
+            s.size,
+            0,
+            Math.PI*2
+        );
+
+
+        ctx.fill();
+
+
+
+        s.y+=s.speed;
+
+
+
+        if(s.y>canvas.height){
+
+            s.y=0;
+
+            s.x=Math.random()*canvas.width;
+
+        }
+
+
+
+    });
+
+
+
+
+
+
+
+    // =====================
+    // TOURELLE DU JOUEUR
+    // =====================
+
+
+    ctx.shadowBlur=25;
+
+    ctx.shadowColor="cyan";
+
+
+    ctx.fillStyle="cyan";
+
+
+    ctx.beginPath();
+
+    ctx.arc(
+
+        player.x,
+
+        player.y,
+
+        player.size,
+
+        0,
+
+        Math.PI*2
+
+    );
+
+
+    ctx.fill();
+
+
+
+    ctx.shadowBlur=0;
+
+
+
+
+    // canon laser
+
+
+    let angle=Math.atan2(
+
+        mouse.y-player.y,
+
+        mouse.x-player.x
+
+    );
+
+
+
+    ctx.strokeStyle="#00ffff";
+
+    ctx.lineWidth=8;
+
+
+
+    ctx.beginPath();
+
+
+    ctx.moveTo(
+
+        player.x,
+
+        player.y
+
+    );
+
+
+    ctx.lineTo(
+
+        player.x+Math.cos(angle)*45,
+
+        player.y+Math.sin(angle)*45
+
+    );
+
+
+    ctx.stroke();
+
+
+
+
+
+
+
+    // =====================
+    // LASERS
+    // =====================
+
+
+    bullets.forEach(b=>{
+
+
+        ctx.shadowBlur=20;
+
+        ctx.shadowColor="yellow";
+
+
+        ctx.fillStyle="yellow";
+
+
+        ctx.beginPath();
+
+
+        ctx.arc(
+
+            b.x,
+
+            b.y,
+
+            6,
+
+            0,
+
+            Math.PI*2
+
+        );
+
+
+        ctx.fill();
+
+
+
+        ctx.shadowBlur=0;
+
+
+    });
+
+
+
+
+
+
+
+
+    // =====================
+    // DRONES
+    // =====================
+
+
+    enemies.forEach(e=>{
+
+
+        ctx.shadowBlur=20;
+
+        ctx.shadowColor=couleurEnnemi;
+
+
+
+        ctx.fillStyle=couleurEnnemi;
+
+
+
+        ctx.beginPath();
+
+
+        ctx.arc(
+
+            e.x,
+
+            e.y,
+
+            e.size,
+
+            0,
+
+            Math.PI*2
+
+        );
+
+
+        ctx.fill();
+
+
+
+        ctx.shadowBlur=0;
+
+
+
+        // oeil du drone
+
+
+        ctx.fillStyle="red";
+
+
+        ctx.beginPath();
+
+
+        ctx.arc(
+
+            e.x,
+
+            e.y,
+
+            8,
+
+            0,
+
+            Math.PI*2
+
+        );
+
+
+        ctx.fill();
+
+
+
+    });
+
+
+
+
+
+
+
+
+    // =====================
+    // CAPSULES
+    // =====================
+
+
+    boxes.forEach(b=>{
+
+
+        ctx.shadowBlur=20;
+
+        ctx.shadowColor="red";
+
+
+        ctx.fillStyle=couleurCaisse;
+
+
+
+        ctx.fillRect(
+
+            b.x-b.size,
+
+            b.y-b.size,
+
+            b.size*2,
+
+            b.size*2
+
+        );
+
+
+
+        ctx.shadowBlur=0;
+
+
+
+        ctx.fillStyle="white";
+
+        ctx.font="20px Arial";
+
+
+        ctx.fillText(
+
+            "+5",
+
+            b.x-12,
+
+            b.y+7
+
+        );
+
+
+    });
+
+
+
+
+
+
+
+
+    // =====================
+    // GAME OVER
+    // =====================
+
+
+    if(gameOver){
+
+
+
+        ctx.fillStyle="rgba(0,0,0,0.7)";
+
+
+        ctx.fillRect(
+
+            0,
+
+            0,
+
+            canvas.width,
+
+            canvas.height
+
+        );
+
+
+
+    }
+
+
+
+}
+
+
+
+
+
+
+
+
+// =============================
+// BOUTON GAME OVER
+// =============================
+
+
+document
+.getElementById("gameOver")
+.addEventListener("click",e=>{
+
+
+    if(e.target.tagName=="BUTTON"){
+
+        redemarrer();
+
+    }
+
+
+});
+
+
+
+
+
+
+
+// =============================
+// BOUCLE PRINCIPALE
+// =============================
+
+
+function loop(){
+
+
+    update();
+
+
+    draw();
+
+
+    requestAnimationFrame(loop);
+
+
+}
+
+
+
+majInterface();
+
+
+loop();
+
+
+
+</script>
+
+
+</body>
+
+</html>
